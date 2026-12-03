@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+- Correct the public scope statement after ANCI reported 239 additional designations and 1,154 institutions at the conclusion of the first process on 24 July 2026, without prejudice to appeals. Clarify that 915 is the study's historical baseline, 987 is a catalog-row count rather than an official entity count, DNS states are point-in-time observations, heuristic guesses are not catalog matches, and no match is not a negative legal determination.
+
 ### Planned (v0.6.x roadmap · decoupled from the v0.6.0 data-quality slice)
 - CLI binary (`npx anci-oiv-resolver --rut X`)
 - Reverse lookup (`resolveByDomain`)
@@ -203,9 +206,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed (CRITICAL · universe baseline correction)
 - **Universe baseline corrected: 909 → 915 OIVs** based on official source verification:
-  - **Resolución Exenta N° 87** de la Agencia Nacional de Ciberseguridad (16-Dic-2025)
+  - **Resolución Exenta N° 87** de la Agencia Nacional de Ciberseguridad (17-Dic-2025)
   - Publicada en Diario Oficial CVE 2743431
-  - URL canónica: https://www.diariooficial.interior.gob.cl/edicionelectronica/index.php?date=16-12-2025&edition=44231
+  - URL canónica: https://www.diariooficial.interior.gob.cl/publicaciones/2025/12/17/44326-B/01/2743431.pdf
   - Total oficial calificado: **915 OIVs** (no 909 como se indicó previamente)
 - Prior `_meta.universe_total: 909` reflected an interim ANCI DB snapshot (`anci_oiv.db`) that was missing 6 entries from the official Diario Oficial publication. Now reconciled.
 - **8 RUT typos removed** post-cleanup audit (dataset 995 → 987 entries):
@@ -221,7 +224,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `_meta.universe_total`: 909 → **915**
-- `_meta.universe_official_source`: added `"Resolución Exenta N° 87 · ANCI · 16-Dic-2025"`
+- `_meta.universe_official_source`: added `"Resolución Exenta N° 87 · ANCI · 17-Dic-2025"`
 - `_meta.universe_official_url`: added Diario Oficial URL canónica (CVE 2743431)
 - `_meta.total_entries`: 995 → **987** (post-cleanup)
 - `_meta.version`: `v0.4.0-data` → `v0.5.0-cleanup`
@@ -237,7 +240,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.4.0] - 2026-05-23
 
-> ⚠️ **Universe figure correction in v0.5.0**: This release reported 909 as universe baseline · later corrected to 915 (Resolución Exenta N° 87 · 16-Dic-2025). See [0.5.0] entry above.
+> ⚠️ **Universe figure correction in v0.5.0**: This release reported 909 as universe baseline · later corrected to 915 (Resolución Exenta N° 87 · 17-Dic-2025). See [0.5.0] entry above.
 
 
 ### Added
