@@ -1,13 +1,13 @@
 # anci-oiv-resolver
 
-> Canonical Chilean OIV registry name → domain resolver. Eliminates false-positive findings when running passive OSINT against the 915 organizations registered under Ley 21.663 (Marco Nacional de Ciberseguridad).
+> Experimental OIV legal-name/RUT → candidate-domain resolver for passive research. The catalog reflects a historical study whose baseline was 915 institutions; it is not the official registry and does not establish any entity's current legal status.
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/badge/npm-anci--oiv--resolver-red.svg)](https://www.npmjs.com/package/anci-oiv-resolver)
 [![Coverage Gap](https://img.shields.io/badge/Coverage_Gap-structural-amber.svg)](#the-coverage-gap)
-[![Domain Coverage](https://img.shields.io/badge/Domain_Coverage-915_OIVs_(100%25)-brightgreen.svg)](#the-solution)
+[![Catalog Scope](https://img.shields.io/badge/Catalog-987_historical_rows-blue.svg)](#regulatory-and-catalog-scope)
 [![DNS Verified](https://img.shields.io/badge/Layer--1_Verified-83.5%25_(v0.5.1)-brightgreen.svg)](#verification-semantics-v051)
-[![Sectors Closed](https://img.shields.io/badge/Sectors_Closed-10_of_10-brightgreen.svg)](#the-solution)
+[![Snapshot](https://img.shields.io/badge/Metrics-v0.5.1_snapshot-blue.svg)](#the-solution)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](package.json)
 [![CFP](https://img.shields.io/badge/LASCON_2026-under_review-blue.svg)]()
 
@@ -15,7 +15,13 @@
 
 ## What are OIVs and why does this matter?
 
-**Operadores de Importancia Vital (OIVs)** — literally "Operators of Vital Importance" — are organizations formally recognized by the Chilean State as **critical to national security**. Ley 21.663 (Marco Nacional de Ciberseguridad · 2024) designates 915 organizations under this category, including:
+**Operadores de Importancia Vital (OIVs)** — literally "Operators of Vital Importance" — are institutions formally designated by the authority under Ley 21.663 (Marco Nacional de Ciberseguridad · 2024). This project used **915 institutions as the historical baseline** for its original study. According to [ANCI's official notice](https://anci.gob.cl/noticias/anci-finaliza-el-primer-proceso-de-calificacion-de-operadores-de-importancia-vital/), at the conclusion of the first process on **24 July 2026**, ANCI reported **239 additional designations** and **1,154 institutions** in total, without prejudice to pending appeals.
+
+## Regulatory and catalog scope
+
+Regulatory designation belongs exclusively to ANCI. The artifact's **987 rows** are catalog rows—which may represent RUTs, relationships, or working entries—and are **not** an official entity count or verified coverage of the current universe. The v0.5.1/v0.6.0 figures and findings below are retained as dated empirical results of the study based on the historical 915 baseline; they must not be read as complete current coverage.
+
+The resolver separates four layers: **(1) regulatory designation**, determined by ANCI; **(2) catalog/RUT match**, when a corresponding row exists; **(3) heuristic inference**, which only proposes a candidate; and **(4) point-in-time DNS status**, which can change. A missing catalog match, a non-resolving domain, or a negative DNS status **does not determine that an institution is not an OIV** and is not a legal conclusion.
 
 | Sector | Representative examples |
 |--------|------------------------|
@@ -47,17 +53,17 @@ This library is useful for:
 - **Incident response teams** correlating domains with OIVs during an active incident
 - **Regulators and policy makers** auditing the effective coverage of the regulatory framework
 
-If you work in any of these areas and have had to manually resolve "ANCI legal name → real domain," this tool automates that for **all 915 OIVs (100% of the universe)** with honest per-entry DNS verification status.
+If you work in any of these areas and have had to associate a legal name with a candidate domain, this tool lets you query the historical catalog and record point-in-time DNS status, subject to the limitations above.
 
 ## Why we built this
 
-During our research into Chile's responsible disclosure gap (the "Coverage Gap" — see companion paper), we found that **automated tools that infer domains from legal entity names fail systematically**. The registered OIV universe breaks down as follows:
+During our research into Chile's responsible disclosure gap (the "Coverage Gap" — see companion paper), we found that **automated tools that infer domains from legal entity names fail systematically**. The study's historical snapshot was summarized as follows:
 
 ```
-915 OIVs registered under ANCI (Ley 21.663)
+915 institutions — historical study baseline
     │
-    └── 915 catalogued — this tool (100% universe)
-        ├── 10 sectors closed at 100%
+    └── catalog built against that baseline
+        ├── 10 sector labels in the historical artifact
         │   └── banking · telecoms · transport · water · state enterprises
         │       fuel · health · government admin · electricity
         │       digital infrastructure
@@ -68,11 +74,11 @@ During our research into Chile's responsible disclosure gap (the "Coverage Gap" 
 
 Those inference errors contaminate academic research datasets, deliver false reports to the wrong vendors, and undermine the credibility of any serious investigation into Chilean critical infrastructure.
 
-`anci-oiv-resolver` provides a verified RUT → canonical domain mapping, eliminating those systematic false positives.
+`anci-oiv-resolver` provides catalog RUT → candidate-domain matches plus heuristic fallback. A match can reduce some inference errors, but it is not official validation of identity, designation, or coverage.
 
 ## El problema
 
-De los **915 operadores de importancia vital (OIVs)** registrados bajo Ley 21.663, **una fracción mínima cuenta con canal verificable de contacto** para reportar una vulnerabilidad. La cobertura efectiva de attack surface público es limitada. **Esta es la primera capa estructural del Coverage Gap.**
+In the study's **historical 915-institution baseline**, only a small fraction had a verifiable disclosure contact at that snapshot. This is a dated empirical result, not a measurement of the current regulatory universe. **This was identified as the first structural layer of the Coverage Gap.**
 
 La segunda capa: **la inferencia heurística "razón social → dominio" produce falsos positivos sistemáticos**. Por ejemplo:
 
@@ -88,29 +94,29 @@ Without a canonical resolver, any tool that scans OIVs in Chile will fire findin
 
 ## The solution
 
-`anci-oiv-resolver` provides a RUT → domain mapping validated against DNS, covering **all 915 OIVs (100%)** of the official registry:
+`anci-oiv-resolver` retains a historical **RUT → candidate-domain** mapping and observed DNS states. The table below describes the v0.5.1 artifact; it does not measure the current official universe or imply that every row is a distinct entity:
 
 | Sector | Total | Layer-1 Verified (v0.5.1) | Status |
 |--------|-------|-------------|--------|
-| banca_finanzas | 34/34 | 34 (100%) | 100% closed ⭐ |
-| telecomunicaciones | 29/29 | 24 (82.8%) | 100% closed ⭐ |
-| transporte | 25/25 | 22 (88.0%) | 100% closed ⭐ |
-| agua | 25/25 | 12 (48.0%) | 100% closed ⭐ |
-| empresas_estado | 20/20 | 18 (90.0%) | 100% closed ⭐ |
-| combustibles | 25/25 | 18 (72.0%) | 100% closed ⭐ |
-| salud | 123/123 | 94 (76.4%) | 100% closed ⭐ |
-| administracion_estado | 146/146 | 122 (83.6%) | 100% closed ⭐ |
-| energia_electrica | 147/147 | 71 (48.3%) | 100% closed ⭐ |
-| infraestructura_digital | 413/413 | 409 (99.0%) | 100% closed ⭐ v0.4.0 |
-| **TOTAL** | **987 entries · 915 OIV universe** | **824 (83.5%)** | **100% universe** |
+| banca_finanzas | 34/34 | 34 (100%) | historical snapshot |
+| telecomunicaciones | 29/29 | 24 (82.8%) | historical snapshot |
+| transporte | 25/25 | 22 (88.0%) | historical snapshot |
+| agua | 25/25 | 12 (48.0%) | historical snapshot |
+| empresas_estado | 20/20 | 18 (90.0%) | historical snapshot |
+| combustibles | 25/25 | 18 (72.0%) | historical snapshot |
+| salud | 123/123 | 94 (76.4%) | historical snapshot |
+| administracion_estado | 146/146 | 122 (83.6%) | historical snapshot |
+| energia_electrica | 147/147 | 71 (48.3%) | historical snapshot |
+| infraestructura_digital | 413/413 | 409 (99.0%) | historical v0.4.0 snapshot |
+| **TOTAL** | **987 catalog rows** | **824 (83.5%)** | **historical v0.5.1 snapshot** |
 
 > **83.5% Layer-1 verified (A-record `live` or MX-only `mail_only`). 16.5% honestly documented**: NXDOMAIN · no records · individual contractors · no public web. No overclaim of technical coverage where it does not exist.
 
-This dataset catalogues all 915 organizations formally designated as Operadores de Importancia Vital under Ley 21.663 (complete universe · 100% coverage). The Layer-1 verification rate is 83.5% as of v0.5.1, distributed as `live` (A or AAAA record) plus `mail_only` (no A but MX present, registered mail-only domain). The remainder is documented per-entry with its actual status. No overclaim of technical coverage where it does not exist.
+For the v0.5.1 historical artifact, the Layer-1 rate was 83.5%, distributed as `live` (A or AAAA record) plus `mail_only` (no A but MX present). These are point-in-time technical observations over catalog rows, not proof of regulatory status or complete current coverage.
 
 With improved heuristic fallback (accent-normalize + stopword-strip + brand-override map) when a RUT is not in the table, and **multi-resolver fallback chain (OS → Cloudflare → Google → Quad9)** introduced in v0.5.1 so the same verification result is reproducible on hardened endpoints (DoH, NextDNS, corporate filters).
 
-**915 OIVs catalogued · 100% ANCI universe · 83.5% Layer-1 verified · 10/10 sectors closed · passive OSINT · zero active scanning · v0.5.1**
+**Historical baseline: 915 · artifact: 987 rows · 83.5% Layer-1 in the v0.5.1 snapshot · passive OSINT · zero active scanning**
 
 ## Verification semantics (v0.5.1)
 
@@ -120,8 +126,8 @@ Starting in v0.5.1 every catalog entry and every `verifyDomain()` return carries
 |---|---|---|
 | `live` | At least one A or AAAA record | ✓ Yes |
 | `mail_only` | No A/AAAA but MX present (domain registered, mail-only) | ✓ Yes |
-| `registered_no_a` | `ENODATA` from public resolvers (registered · no A/MX) | ✗ No |
-| `nxdomain` | `ENOTFOUND` from public resolvers (domain does not exist) | ✗ No |
+| `registered_no_a` | `ENODATA` observed from public resolvers at check time | ✗ No |
+| `nxdomain` | `ENOTFOUND` observed from public resolvers at check time | ✗ No |
 | `serverr` | Every resolver returned `ESERVFAIL` (cannot conclude) | ✗ No |
 | `timeout` | Every resolver in the chain timed out | ✗ No |
 | `unknown` | Chain exhausted with no canonical code | ✗ No |
@@ -217,7 +223,7 @@ npx tsx examples/cli-demo.ts --stats
 
 ## The Coverage Gap
 
-**915 OIVs registered. A small fraction have documented disclosure contacts or publicly mapped attack surface.**
+**In the historical 915-institution baseline, a small fraction had documented disclosure contacts or publicly mapped attack surface at the study date.**
 
 This is the Coverage Gap: Chilean critical infrastructure operates largely invisible to the security research community, not because it is secure, but because the basic reconnaissance layer (domain mapping) has never been systematized.
 

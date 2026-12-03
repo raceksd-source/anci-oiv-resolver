@@ -1,7 +1,7 @@
 {
   "name": "anci-oiv-resolver",
   "version": "0.6.0",
-  "description": "Canonical Chilean OIV registry name → domain resolver. Eliminates false-positive OSINT findings under Ley 21.663 (Marco Nacional de Ciberseguridad).",
+  "description": "Historical Chilean OIV legal-name/RUT to candidate-domain resolver for passive research; not an official registry or current-coverage claim.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
